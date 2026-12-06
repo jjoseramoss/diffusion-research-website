@@ -7,7 +7,7 @@ const links = [
   { label: "Introduction", href: "#introduction" },
   { label: "Method", href: "#method" },
   { label: "Results", href: "#results" },
-  { label: "Motion Examples", href: "#motion-examples" },
+  { label: "Motion Example", href: "#motion-examples" },
   { label: "Acknowledgements", href: "#acknowledgements" },
 ];
 

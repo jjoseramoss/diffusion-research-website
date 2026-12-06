@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Footer } from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Timeline from "./components/Timeline";
@@ -6,13 +5,6 @@ import Timeline from "./components/Timeline";
 const wideMedia =
   "lg:relative lg:left-1/2 lg:w-[min(calc(100vw-10rem),72rem)] lg:-translate-x-1/2";
 const imageStyles = "border-2 md:p-4 border-accent rounded-2xl ";
-const exampleOptions = [
-  "Overview",
-  "One prompt for the sequence",
-  "Prompt at each action",
-  "More time per action",
-];
-
 const promptRows = [
   {
     behavior: "Walk",
@@ -79,8 +71,6 @@ const promptRows = [
 ] as const;
 
 export default function App() {
-  const [selectedExample, setSelectedExample] = useState(exampleOptions[0]);
-
   return (
     <>
       <main id="top" className="min-h-screen w-full bg-canvas text-ink">
@@ -481,81 +471,25 @@ export default function App() {
             id="motion-examples"
             className="text-center scroll-mt-24 text-3xl font-semibold tracking-tight sm:text-4xl"
           >
-            Motion Examples
+            Motion Example
           </h2>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-charcoal">
-            See how the planner turns written instructions into movement. These
-            choices will let you compare prompting and timing approaches once
-            the individual clips are ready. For now, every choice shows the same
-            preview.
+            This video shows an example of human motion from the project. It
+            provides a visual reference for the movements discussed in our
+            experiments. The results above measure whether requested actions
+            appear in the correct order and within their assigned time intervals.
           </p>
 
-          <div className="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-[13rem_minmax(0,42rem)] md:justify-center md:gap-8 lg:grid-cols-[16rem_minmax(0,42rem)] lg:gap-12">
-            <div>
-              <label
-                htmlFor="example-choice"
-                className="mb-2 block  text-sm font-semibold text-ink md:hidden"
-              >
-                Choose a motion example
-              </label>
-              <select
-                id="example-choice"
-                value={selectedExample}
-                onChange={(event) => setSelectedExample(event.target.value)}
-                className="min-h-11 w-full rounded-xl border border-line bg-canvas px-4 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
-              >
-                {exampleOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-
-              <div className="hidden md:block">
-                <p className="mb-3 text-sm font-semibold text-ink">
-                  Choose a motion example
-                </p>
-                <div className="flex flex-col gap-1">
-                  {exampleOptions.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      aria-pressed={selectedExample === option}
-                      onClick={() => setSelectedExample(option)}
-                      className={`min-h-11 rounded-xl px-4 py-3 text-left text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                        selectedExample === option
-                          ? "bg-ink text-canvas"
-                          : "text-charcoal hover:bg-line/50"
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <figure className="">
-              <div className="max-w-2xl overflow-hidden rounded-2xl bg-ink">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  aria-label="Motion generation preview clip"
-                  className="h-full w-full object-contain"
-                >
-                  <source src="/preview-clip.webm" type="video/webm" />
-                  Your browser does not support this video.
-                </video>
-              </div>
-              <figcaption className="mt-4 max-w-2xl text-sm leading-6 text-charcoal">
-                <span className="font-semibold text-ink">
-                  {selectedExample}
-                </span>
-                <span> · Preview clip shown for every choice.</span>
-              </figcaption>
-            </figure>
-          </div>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Human motion example from the project"
+            className="mx-auto mt-8 h-auto w-full max-w-2xl"
+          >
+            <source src="/preview-clip.webm" type="video/webm" />
+            Your browser does not support this video.
+          </video>
         </section>
 
         <section
@@ -589,7 +523,7 @@ export default function App() {
             className="mt-10 max-w-3xl mx-auto grid gap-6 text-center text-lg font-medium md:grid-cols-2 xl:grid-cols-4"
           >
             <li>Dr. Erik Enriquez</li>
-            <li>Dr. Dong-Chul Kim</li>
+            <li>Dr. Dongchul Kim</li>
             <li>Daniel Masamba</li>
             <li>Christian Narcia</li>
           </ul>
